@@ -1,0 +1,1144 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="IuozbyCmBAUasQByVOL8Ku57WebSMAPfgL16CuY0Xnk" />
+  <title>Waqas Ahmad | Luxury Clothes, Shoes, Watches & Perfumes</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1f2430;
+      --text: #f5f7fa;
+      --muted: #9aa3b2;
+      --gold: #d4af37;
+      --gold-hover: #e5c158;
+      --accent: #3b82f6;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      transition: 0.2s ease;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 17, 21, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--gold), #9c7a16);
+      color: #0e1014;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #111318;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-2);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-success {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 24px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #1a1f2b 0%, #13161d 65%, #231d0e 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    /* Filters */
+    .controls {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 22px;
+      flex-wrap: wrap;
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .cat-pill.active, .cat-pill:hover {
+      background: var(--gold);
+      color: #111318;
+      border-color: var(--gold);
+    }
+
+    .search-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 13px;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--gold);
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 210px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 17, 21, 0.82);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .stock {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Modals / Drawers */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-wide {
+      max-width: 960px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Cart items */
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    /* Owner Panel */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #111318;
+      border-color: var(--gold);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-pending { background: rgba(234, 179, 8, 0.18); color: #fde047; }
+    .badge-shipped { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
+    .badge-delivered { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--surface-2);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      z-index: 80;
+      display: none;
+      font-size: 0.9rem;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .hero-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <div class="brand">
+        <span class="brand-badge">WA</span>
+        <span>Waqas Ahmad</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-outline" onclick="openCart()">
+          Cart (<span id="cartCount">0</span>)
+        </button>
+        <button class="btn btn-gold" onclick="openOwnerAuth()">
+          Owner Panel
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div>
+          <h1><span>Waqas Ahmad</span> Official Store</h1>
+          <p>Curated collection of premium <strong>Clothes</strong>, <strong>Shoes</strong>, <strong>Watches</strong>, and <strong>Perfumes</strong> — full catalog and order control managed directly by the owner.</p>
+        </div>
+        <div>
+          <button class="btn btn-gold" onclick="scrollToShop()">Explore Collection</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="shopSection">
+    <div class="controls">
+      <div class="categories" id="categoryTabs">
+        <button class="cat-pill active" data-cat="All" onclick="setCategory('All', this)">All</button>
+        <button class="cat-pill" data-cat="Clothes" onclick="setCategory('Clothes', this)">Clothes</button>
+        <button class="cat-pill" data-cat="Shoes" onclick="setCategory('Shoes', this)">Shoes</button>
+        <button class="cat-pill" data-cat="Watches" onclick="setCategory('Watches', this)">Watches</button>
+        <button class="cat-pill" data-cat="Perfumes" onclick="setCategory('Perfumes', this)">Perfumes</button>
+      </div>
+      <input type="text" id="searchInput" class="search-box" placeholder="Search items..." oninput="renderProducts()" />
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <!-- Cart & Checkout Modal -->
+  <div class="overlay" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Shopping Cart</h3>
+        <button class="close-btn" onclick="closeModal('cartModal')">✕</button>
+      </div>
+      <div id="cartItems"></div>
+      <div style="margin-top:14px; display:flex; justify-content:space-between; font-weight:800; font-size:1.05rem;">
+        <span>Total</span>
+        <span id="cartTotal" style="color:var(--gold);">PKR 0</span>
+      </div>
+
+      <form id="checkoutForm" onsubmit="placeOrder(event)" style="margin-top:18px; border-top:1px solid var(--border); padding-top:14px;">
+        <h4 style="margin-bottom:10px;">Customer Order Details</h4>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="custName" class="form-control" required placeholder="Enter your name" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone / WhatsApp</label>
+            <input type="text" id="custPhone" class="form-control" required placeholder="03xx-xxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" id="custCity" class="form-control" required placeholder="e.g. Lahore, Syedwala" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Delivery Address</label>
+          <textarea id="custAddress" rows="2" class="form-control" required placeholder="Street, house number, landmark"></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center;">Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Owner PIN Modal -->
+  <div class="overlay" id="pinModal">
+    <div class="modal" style="max-width:380px;">
+      <div class="modal-header">
+        <h3>Owner Access</h3>
+        <button class="close-btn" onclick="closeModal('pinModal')">✕</button>
+      </div>
+      <form onsubmit="verifyPin(event)">
+        <div class="form-group">
+          <label>Enter Owner PIN (Default: 1234)</label>
+          <input type="password" id="pinInput" class="form-control" required placeholder="••••" />
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center;">Unlock Control Panel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Owner Control Panel Modal -->
+  <div class="overlay" id="ownerModal">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3>Waqas Ahmad — Owner Control Panel</h3>
+        <button class="close-btn" onclick="closeModal('ownerModal')">✕</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="productsTab" onclick="switchOwnerTab('productsTab', this)">Products</button>
+        <button class="tab-btn" data-tab="addTab" onclick="switchOwnerTab('addTab', this)">Add / Edit Product</button>
+        <button class="tab-btn" data-tab="ordersTab" onclick="switchOwnerTab('ordersTab', this)">Orders (<span id="ordersCount">0</span>)</button>
+        <button class="tab-btn" data-tab="settingsTab" onclick="switchOwnerTab('settingsTab', this)">Settings</button>
+      </div>
+
+      <!-- Products Tab -->
+      <div id="productsTab" class="owner-tab">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ownerProductsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Add/Edit Product Tab -->
+      <div id="addTab" class="owner-tab" style="display:none;">
+        <form id="productForm" onsubmit="saveProduct(event)">
+          <input type="hidden" id="editProductId" />
+          <div class="form-row">
+            <div class="form-group">
+              <label>Product Name</label>
+              <input type="text" id="prodName" class="form-control" required placeholder="e.g. Royal Cotton Kurta" />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="prodCategory" class="form-control">
+                <option value="Clothes">Clothes</option>
+                <option value="Shoes">Shoes</option>
+                <option value="Watches">Watches</option>
+                <option value="Perfumes">Perfumes</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Price (PKR)</label>
+              <input type="number" id="prodPrice" class="form-control" min="1" required placeholder="3500" />
+            </div>
+            <div class="form-group">
+              <label>Stock Quantity</label>
+              <input type="number" id="prodStock" class="form-control" min="0" required placeholder="15" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Image URL (optional — leave blank for clean SVG preview)</label>
+            <input type="text" id="prodImage" class="form-control" placeholder="https://example.com/image.jpg" />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="prodDesc" rows="2" class="form-control" required placeholder="Short product details..."></textarea>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-gold" id="saveProdBtn">Save Product</button>
+            <button type="button" class="btn btn-outline" onclick="resetProductForm()">Clear Form</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Orders Tab -->
+      <div id="ordersTab" class="owner-tab" style="display:none;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Update</th>
+              </tr>
+            </thead>
+            <tbody id="ownerOrdersTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Settings Tab -->
+      <div id="settingsTab" class="owner-tab" style="display:none;">
+        <form onsubmit="saveSettings(event)">
+          <div class="form-group">
+            <label>Owner PIN</label>
+            <input type="text" id="settingPin" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Owner WhatsApp Number (with country code, e.g. 923001234567)</label>
+            <input type="text" id="settingWhatsapp" class="form-control" placeholder="923001234567" />
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-gold">Save Settings</button>
+            <button type="button" class="btn btn-danger" onclick="resetDemoData()">Reset Default Catalog</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEYS = {
+      products: 'waqas_ahmad_products_v1',
+      orders: 'waqas_ahmad_orders_v1',
+      settings: 'waqas_ahmad_settings_v1'
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'p1',
+        name: 'Charcoal Tailored Shalwar Kameez',
+        category: 'Clothes',
+        price: 4800,
+        stock: 18,
+        image: '',
+        desc: 'Breathable premium fabric with clean collar finish for formal & daily wear.'
+      },
+      {
+        id: 'p2',
+        name: 'Classic Leather Oxford Shoes',
+        category: 'Shoes',
+        price: 6500,
+        stock: 12,
+        image: '',
+        desc: 'Cushioned insole and durable stitched sole in rich dark espresso tone.'
+      },
+      {
+        id: 'p3',
+        name: 'Gold Bezel Chronograph Watch',
+        category: 'Watches',
+        price: 9200,
+        stock: 9,
+        image: '',
+        desc: 'Stainless steel strap with precision quartz movement and water resistance.'
+      },
+      {
+        id: 'p4',
+        name: 'Oud Noir Eau de Parfum (100ml)',
+        category: 'Perfumes',
+        price: 5400,
+        stock: 20,
+        image: '',
+        desc: 'Long-lasting woody oud, amber, and spicy top notes for evening wear.'
+      }
+    ];
+
+    let products = JSON.parse(localStorage.getItem(STORAGE_KEYS.products)) || [...DEFAULT_PRODUCTS];
+    let orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders)) || [];
+    let settings = JSON.parse(localStorage.getItem(STORAGE_KEYS.settings)) || { pin: '1234', whatsapp: '' };
+    let cart = [];
+    let activeCategory = 'All';
+    let ownerUnlocked = false;
+
+    function saveAll() {
+      localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+      localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
+      localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function fallbackSvg(label) {
+      const safe = String(label || 'WA').replace(/[<>&"]/g, '').slice(0, 24);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="#1f2430"/><circle cx="200" cy="115" r="42" fill="none" stroke="#d4af37" stroke-width="3"/><text x="200" y="123" text-anchor="middle" fill="#d4af37" font-family="Arial, sans-serif" font-size="22" font-weight="bold">WA</text><text x="200" y="190" text-anchor="middle" fill="#f5f7fa" font-family="Arial, sans-serif" font-size="16">${safe}</text></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderProducts();
+    }
+
+    function scrollToShop() {
+      document.getElementById('shopSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const grid = document.getElementById('productGrid');
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === 'All' || p.category === activeCategory;
+        const matchText = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1;">No matching products found.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const imgSrc = p.image && p.image.trim() ? p.image.trim() : fallbackSvg(p.name);
+        const outOfStock = Number(p.stock) <= 0;
+        return `
+          <article class="card">
+            <div class="card-img-wrap">
+              <img src="${imgSrc}" alt="${p.name}" onerror="this.src='${fallbackSvg(p.name)}'" />
+              <span class="cat-tag">${p.category}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${p.name}</h3>
+              <p class="card-desc">${p.desc}</p>
+              <div class="card-footer">
+                <div>
+                  <div class="price">PKR ${Number(p.price).toLocaleString()}</div>
+                  <div class="stock">${outOfStock ? 'Out of stock' : p.stock + ' in stock'}</div>
+                </div>
+                <button class="btn btn-gold" ${outOfStock ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''} onclick="addToCart('${p.id}')">
+                  Add
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function addToCart(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod || prod.stock <= 0) return;
+      const existing = cart.find(c => c.id === id);
+      const currentQty = existing ? existing.qty : 0;
+      if (currentQty + 1 > prod.stock) {
+        showToast('Maximum available stock reached');
+        return;
+      }
+      if (existing) existing.qty += 1;
+      else cart.push({ id, qty: 1 });
+      updateCartCount();
+      showToast(`${prod.name} added to cart`);
+    }
+
+    function updateCartCount() {
+      const total = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartCount').textContent = total;
+    }
+
+    function openCart() {
+      renderCart();
+      document.getElementById('cartModal').classList.add('open');
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      const prod = products.find(p => p.id === id);
+      if (!item || !prod) return;
+      const nextQty = item.qty + delta;
+      if (nextQty <= 0) {
+        cart = cart.filter(c => c.id !== id);
+      } else if (nextQty > prod.stock) {
+        showToast('Not enough stock available');
+        return;
+      } else {
+        item.qty = nextQty;
+      }
+      updateCartCount();
+      renderCart();
+    }
+
+    function renderCart() {
+      const wrap = document.getElementById('cartItems');
+      if (!cart.length) {
+        wrap.innerHTML = `<p style="color:var(--muted); padding:10px 0;">Your cart is empty.</p>`;
+        document.getElementById('cartTotal').textContent = 'PKR 0';
+        return;
+      }
+      let total = 0;
+      wrap.innerHTML = cart.map(item => {
+        const prod = products.find(p => p.id === item.id);
+        if (!prod) return '';
+        const line = prod.price * item.qty;
+        total += line;
+        return `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:700;">${prod.name}</div>
+              <div style="font-size:0.82rem; color:var(--muted);">PKR ${prod.price.toLocaleString()} each</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('cartTotal').textContent = `PKR ${total.toLocaleString()}`;
+    }
+
+    function placeOrder(e) {
+      e.preventDefault();
+      if (!cart.length) {
+        showToast('Add items to cart first');
+        return;
+      }
+      const orderItems = [];
+      let total = 0;
+      for (const item of cart) {
+        const prod = products.find(p => p.id === item.id);
+        if (!prod || prod.stock < item.qty) {
+          showToast(`Insufficient stock for ${prod ? prod.name : 'item'}`);
+          return;
+        }
+        total += prod.price * item.qty;
+        orderItems.push({ id: prod.id, name: prod.name, qty: item.qty, price: prod.price });
+      }
+      for (const oi of orderItems) {
+        const prod = products.find(p => p.id === oi.id);
+        prod.stock -= oi.qty;
+      }
+
+      const order = {
+        id: 'WA-' + Math.floor(100000 + Math.random() * 900000),
+        customer: {
+          name: document.getElementById('custName').value.trim(),
+          phone: document.getElementById('custPhone').value.trim(),
+          city: document.getElementById('custCity').value.trim(),
+          address: document.getElementById('custAddress').value.trim()
+        },
+        items: orderItems,
+        total,
+        status: 'Pending',
+        createdAt: new Date().toLocaleString()
+      };
+
+      orders.unshift(order);
+      saveAll();
+      cart = [];
+      updateCartCount();
+      renderProducts();
+      document.getElementById('checkoutForm').reset();
+      closeModal('cartModal');
+      showToast(`Order ${order.id} placed!`);
+
+      if (settings.whatsapp) {
+        const cleanPhone = settings.whatsapp.replace(/\D/g, '');
+        const text = encodeURIComponent(
+          `New Order ${order.id} for Waqas Ahmad Store\nCustomer: ${order.customer.name} (${order.customer.phone})\nCity: ${order.customer.city}\nItems: ${orderItems.map(i => `${i.name} x${i.qty}`).join(', ')}\nTotal: PKR ${total.toLocaleString()}`
+        );
+        window.open(`https://wa.me/${cleanPhone}?text=${text}`, '_blank');
+      }
+    }
+
+    function openOwnerAuth() {
+      if (ownerUnlocked) {
+        openOwnerPanel();
+        return;
+      }
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinModal').classList.add('open');
+    }
+
+    function verifyPin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('pinInput').value.trim();
+      if (pin === String(settings.pin)) {
+        ownerUnlocked = true;
+        closeModal('pinModal');
+        openOwnerPanel();
+      } else {
+        showToast('Incorrect Owner PIN');
+      }
+    }
+
+    function openOwnerPanel() {
+      document.getElementById('settingPin').value = settings.pin;
+      document.getElementById('settingWhatsapp').value = settings.whatsapp || '';
+      renderOwnerProducts();
+      renderOwnerOrders();
+      document.getElementById('ownerModal').classList.add('open');
+    }
+
+    function switchOwnerTab(tabId, btn) {
+      document.querySelectorAll('.owner-tab').forEach(t => t.style.display = 'none');
+      document.getElementById(tabId).style.display = 'block';
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function renderOwnerProducts() {
+      const tbody = document.getElementById('ownerProductsTable');
+      tbody.innerHTML = products.map(p => `
+        <tr>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.category}</td>
+          <td>PKR ${Number(p.price).toLocaleString()}</td>
+          <td>${p.stock}</td>
+          <td style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-outline" style="padding:6px 10px; font-size:0.8rem;" onclick="editProduct('${p.id}')">Edit</button>
+            <button class="btn btn-danger" style="padding:6px 10px; font-size:0.8rem;" onclick="deleteProduct('${p.id}')">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function editProduct(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('editProductId').value = p.id;
+      document.getElementById('prodName').value = p.name;
+      document.getElementById('prodCategory').value = p.category;
+      document.getElementById('prodPrice').value = p.price;
+      document.getElementById('prodStock').value = p.stock;
+      document.getElementById('prodImage').value = p.image || '';
+      document.getElementById('prodDesc').value = p.desc;
+      document.getElementById('saveProdBtn').textContent = 'Update Product';
+      const tabBtn = document.querySelector('.tab-btn[data-tab="addTab"]');
+      switchOwnerTab('addTab', tabBtn);
+    }
+
+    function resetProductForm() {
+      document.getElementById('productForm').reset();
+      document.getElementById('editProductId').value = '';
+      document.getElementById('saveProdBtn').textContent = 'Save Product';
+    }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      const id = document.getElementById('editProductId').value;
+      const payload = {
+        id: id || ('p_' + Date.now()),
+        name: document.getElementById('prodName').value.trim(),
+        category: document.getElementById('prodCategory').value,
+        price: Number(document.getElementById('prodPrice').value),
+        stock: Number(document.getElementById('prodStock').value),
+        image: document.getElementById('prodImage').value.trim(),
+        desc: document.getElementById('prodDesc').value.trim()
+      };
+
+      if (id) {
+        const idx = products.findIndex(p => p.id === id);
+        if (idx !== -1) products[idx] = payload;
+        showToast('Product updated');
+      } else {
+        products.unshift(payload);
+        showToast('Product added');
+      }
+
+      saveAll();
+      renderProducts();
+      renderOwnerProducts();
+      resetProductForm();
+      const prodTabBtn = document.querySelector('.tab-btn[data-tab="productsTab"]');
+      switchOwnerTab('productsTab', prodTabBtn);
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      cart = cart.filter(c => c.id !== id);
+      updateCartCount();
+      saveAll();
+      renderProducts();
+      renderOwnerProducts();
+      showToast('Product deleted');
+    }
+
+    function renderOwnerOrders() {
+      document.getElementById('ordersCount').textContent = orders.length;
+      const tbody = document.getElementById('ownerOrdersTable');
+      if (!orders.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);">No orders yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = orders.map(o => {
+        const badgeClass = o.status === 'Delivered' ? 'badge-delivered' : (o.status === 'Shipped' ? 'badge-shipped' : 'badge-pending');
+        return `
+          <tr>
+            <td><strong>${o.id}</strong><br><span style="font-size:0.75rem;color:var(--muted);">${o.createdAt}</span></td>
+            <td>${o.customer.name}<br><span style="font-size:0.78rem;color:var(--muted);">${o.customer.phone} • ${o.customer.city}</span></td>
+            <td>${o.items.map(i => `${i.name} (x${i.qty})`).join(', ')}</td>
+            <td><strong>PKR ${Number(o.total).toLocaleString()}</strong></td>
+            <td><span class="badge ${badgeClass}">${o.status}</span></td>
+            <td>
+              <select class="form-control" style="padding:5px 8px; width:auto;" onchange="updateOrderStatus('${o.id}', this.value)">
+                <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                <option value="Shipped" ${o.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
+                <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateOrderStatus(orderId, status) {
+      const ord = orders.find(o => o.id === orderId);
+      if (!ord) return;
+      ord.status = status;
+      saveAll();
+      renderOwnerOrders();
+      showToast(`Order ${orderId} marked as ${status}`);
+    }
+
+    function saveSettings(e) {
+      e.preventDefault();
+      const newPin = document.getElementById('settingPin').value.trim();
+      if (!newPin) return;
+      settings.pin = newPin;
+      settings.whatsapp = document.getElementById('settingWhatsapp').value.trim();
+      saveAll();
+      showToast('Settings saved');
+    }
+
+    function resetDemoData() {
+      products = [...DEFAULT_PRODUCTS];
+      orders = [];
+      cart = [];
+      updateCartCount();
+      saveAll();
+      renderProducts();
+      renderOwnerProducts();
+      renderOwnerOrders();
+      showToast('Default catalog restored');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    document.querySelectorAll('.overlay').forEach(ov => {
+      ov.addEventListener('click', e => {
+        if (e.target === ov) ov.classList.remove('open');
+      });
+    });
+
+    renderProducts();
+    renderOwnerOrders();
+  </script>
+</body>
+</html>
+```
